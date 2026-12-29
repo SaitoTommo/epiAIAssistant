@@ -1,0 +1,28 @@
+// Windows Gradle test workers can fail to load classes from a non-ASCII
+// checkout path even though compilation succeeds. Copy only project build
+// artifacts into an isolated ASCII temporary classpath; do not copy sources,
+// settings, credentials, or change the checkout location.
+gradle.projectsEvaluated {
+    allprojects {
+        tasks.withType(org.gradle.api.tasks.testing.Test).configureEach { testTask ->
+            doFirst {
+                def needsCopy = { File entry -> entry.absolutePath.any { it > 127 } }
+                if (testTask.classpath.files.any(needsCopy)) {
+                    def root = new File(System.getProperty('java.io.tmpdir'),
+                            'phoneai-junit-' + java.util.UUID.randomUUID().toString())
+                    def relocated = [:]
+                    testTask.classpath.files.eachWithIndex { File entry, int index ->
+                        if (needsCopy(entry)) {
+                            def destination = new File(root, 'entry-' + index)
+                            project.copy { from entry; into destination }
+                            relocated[entry] = entry.isDirectory() ? destination : new File(destination, entry.name)
+                        }
+                    }
+                    testTask.classpath = project.files(testTask.classpath.files.collect { relocated[it] ?: it })
+                    testTask.testClassesDirs = project.files(testTask.testClassesDirs.files.collect { relocated[it] ?: it })
+                    logger.lifecycle('PhoneAI JUnit: using isolated ASCII classpath at ' + root)
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Epi AI Assistant</string>
+    <string name="shortcut_floating_short_label">Floating</string>
+    <string name="shortcut_floating_long_label">Open Epi AI Floating Panel</string>
+    <string name="shortcut_floating_disabled_message">Set Epi AI Assistant as your default digital assistant first</string>
+    <string name="tile_floating_label">Epi AI Floating</string>
+    <string name="accessibility_foreground_tracker_label">Epi AI Foreground Tracker</string>
+    <string name="accessibility_foreground_tracker_description">Records recently used foreground apps so the floating panel can return to the original app and capture the screen when launched from the side key.</string>
+</resources>

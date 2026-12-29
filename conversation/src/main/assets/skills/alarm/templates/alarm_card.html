@@ -1,0 +1,24 @@
+<div class="phoneai-card alarm-card">
+  <style>
+    .phoneai-card{font-family:var(--phoneai-font-family);padding:16px;color:var(--phoneai-on-surface);background:transparent!important;border:1px solid var(--phoneai-outline-variant);border-radius:20px;box-sizing:border-box}
+    .phoneai-card .icon-title{display:flex;align-items:center;gap:8px}
+    .phoneai-card .icon-title .icon{font-size:24px}
+    .phoneai-card .title{font-size:18px;line-height:24px;font-weight:600}
+    .phoneai-card .time{font-size:28px;line-height:36px;font-weight:600;margin-top:8px;color:var(--phoneai-primary)}
+    .phoneai-card .meta{font-size:13px;line-height:18px;color:var(--phoneai-on-surface-variant);margin-top:4px}
+    .phoneai-card .label{font-size:14px;line-height:20px;margin-top:6px;color:var(--phoneai-on-surface)}
+    .phoneai-card .actions{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+    .phoneai-card .btn{display:inline-block;padding:8px 16px;border:1px solid var(--phoneai-outline);border-radius:999px;text-decoration:none;color:var(--phoneai-primary);font-size:14px;line-height:20px;font-weight:500}
+    .phoneai-card .primary{background:var(--phoneai-primary-container);border-color:var(--phoneai-primary);color:var(--phoneai-on-primary-container)}
+  </style>
+  <div class="icon-title">
+    <span class="icon">⏰</span>
+    <span class="title">闹钟已设置</span>
+  </div>
+  <div class="time" data-phoneai-tone="primary">{{time}}</div>
+  <div class="label">{{label}}</div>
+  <div class="meta" data-phoneai-tone="secondary">{{days_text}}</div>
+  <div class="actions">
+    <a class="btn primary" data-phoneai-tone="primary" href="card-action://dismiss?ref=alarm_{{alarm_id}}">知道了</a>
+  </div>
+</div>

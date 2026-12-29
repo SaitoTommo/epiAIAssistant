@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path
+        name="camera"
+        path="camera/" />
+    <cache-path
+        name="shared_cards"
+        path="shared_cards/" />
+    <cache-path
+        name="shared_logs"
+        path="shared_logs/" />
+    <cache-path
+        name="base_mcp_resources"
+        path="base_mcp_resources/" />
+    <files-path
+        name="files"
+        path="." />
+</paths>

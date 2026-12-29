@@ -1,0 +1,3 @@
+# No LFS — the remote (Gitee) does not support it.
+# Large files are split into chunks under assets-split/ and
+# reassembled by conversation:assembleSherpaAssets during build.

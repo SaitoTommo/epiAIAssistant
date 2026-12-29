@@ -1,0 +1,16 @@
+<div class="phoneai-card calendar-account-picker">
+  <style>
+    .phoneai-card{font-family:var(--phoneai-font-family);padding:16px;color:var(--phoneai-on-surface);background:transparent!important;border:1px solid var(--phoneai-outline-variant);border-radius:20px;box-sizing:border-box}
+    .phoneai-card .title{font-size:18px;line-height:24px;font-weight:600}
+    .phoneai-card .hint{font-size:13px;line-height:18px;color:var(--phoneai-on-surface-variant);margin-top:4px}
+    .phoneai-card .accounts{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+    .phoneai-card .btn{display:block;padding:10px 16px;border:1px solid var(--phoneai-outline);border-radius:12px;text-decoration:none;color:var(--phoneai-primary);font-size:14px;line-height:20px;font-weight:500}
+    .phoneai-card .btn .acct-name{color:var(--phoneai-on-surface);font-weight:500}
+    .phoneai-card .btn .acct-type{font-size:12px;color:var(--phoneai-on-surface-variant)}
+  </style>
+  <div class="title">选择日历账户</div>
+  <div class="hint" data-phoneai-tone="secondary">检测到多个日历，请在下方选择要使用的账户。</div>
+  <div class="accounts">
+    {{items_html}}
+  </div>
+</div>

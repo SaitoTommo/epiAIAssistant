@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="open_floating_assist"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_floating"
+        android:shortcutShortLabel="@string/shortcut_floating_short_label"
+        android:shortcutLongLabel="@string/shortcut_floating_long_label"
+        android:shortcutDisabledMessage="@string/shortcut_floating_disabled_message">
+        <intent
+            android:action="com.phoneai.convo.action.OPEN_FLOATING"
+            android:targetClass="com.phoneai.convo.assist.FloatingShortcutActivity"
+            android:targetPackage="com.phoneai.convo" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

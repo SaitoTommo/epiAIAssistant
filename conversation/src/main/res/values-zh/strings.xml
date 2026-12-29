@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Epi AI Assistant</string>
+    <string name="shortcut_floating_short_label">悬浮窗</string>
+    <string name="shortcut_floating_long_label">启动 Epi AI 悬浮窗</string>
+    <string name="shortcut_floating_disabled_message">请先把 Epi AI Assistant 设为默认数字助理</string>
+    <string name="tile_floating_label">Epi AI 悬浮窗</string>
+    <string name="accessibility_foreground_tracker_label">Epi AI 前台应用记录</string>
+    <string name="accessibility_foreground_tracker_description">记录最近使用的前台应用，用于从侧键启动悬浮窗时返回原应用并截取当前屏幕。</string>
+</resources>

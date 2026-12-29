@@ -1,0 +1,65 @@
+<div class="phoneai-card skill-created-card">
+  <style>
+    .skill-created-card{
+      font-family:var(--phoneai-font-family);
+      color:var(--phoneai-on-surface);
+      background:transparent!important;
+      border:1px solid var(--phoneai-outline-variant);
+      border-radius:20px;
+      padding:16px;
+      box-sizing:border-box;
+    }
+    .skill-created-card .eyebrow{
+      font-size:12px;
+      line-height:16px;
+      color:var(--phoneai-primary);
+      font-weight:600;
+      letter-spacing:0;
+      text-transform:uppercase;
+    }
+    .skill-created-card .title{
+      margin-top:4px;
+      font-size:18px;
+      line-height:24px;
+      font-weight:700;
+    }
+    .skill-created-card .uri{
+      margin-top:6px;
+      font-size:12px;
+      line-height:18px;
+      color:var(--phoneai-on-surface-variant);
+      overflow-wrap:anywhere;
+    }
+    .skill-created-card .section{
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid var(--phoneai-outline-variant);
+    }
+    .skill-created-card .label{
+      font-size:12px;
+      line-height:16px;
+      color:var(--phoneai-on-surface-variant);
+      font-weight:600;
+    }
+    .skill-created-card .text{
+      margin-top:4px;
+      font-size:14px;
+      line-height:20px;
+    }
+  </style>
+  <div class="eyebrow" data-phoneai-tone="primary">Skill ready</div>
+  <div class="title">{{skill_name}}</div>
+  <div class="uri" data-phoneai-tone="secondary">{{skill_uri}}</div>
+  <div class="section">
+    <div class="label" data-phoneai-tone="secondary">Templates</div>
+    <div class="text">{{template_ids}}</div>
+  </div>
+  <div class="section">
+    <div class="label" data-phoneai-tone="secondary">Logic</div>
+    <div class="text">{{logic_summary}}</div>
+  </div>
+  <div class="section">
+    <div class="label" data-phoneai-tone="secondary">Flow</div>
+    <div class="text">{{usage_flow}}</div>
+  </div>
+</div>

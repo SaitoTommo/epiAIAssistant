@@ -1,0 +1,50 @@
+# Gradle / Android build output
+.gradle/
+.kotlin/
+build/
+**/build/
+
+# Local machine configuration
+local.properties
+
+# IDE files
+.idea/
+*.iml
+
+# Local agent/tooling state
+.agents/
+.claude/
+.codex/
+.codex-remote-attachments/
+.opencode_runs/
+
+# Local screenshots
+Snipaste_*.png
+
+# User-provided third-party compatibility plugins
+plugins/*.json
+
+# Android / generated artifacts
+*.apk
+*.ap_
+*.aab
+*.dex
+
+# ASR model: full encoder is generated from chunks during build
+**/assets/sherpa-onnx-*/encoder.int8.onnx
+**/assets/sherpa-onnx-*/encoder.int8.onnx.bak
+
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+test results/
+intent test/
+
+# Local reference documents
+test.pdf
+复盘.md
+
+# OS files
+.DS_Store
+Thumbs.db

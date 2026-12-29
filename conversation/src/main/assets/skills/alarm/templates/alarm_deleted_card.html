@@ -1,0 +1,24 @@
+<div class="phoneai-card alarm-deleted-card">
+  <style>
+    .phoneai-card{font-family:var(--phoneai-font-family);padding:16px;color:var(--phoneai-on-surface);background:transparent!important;border:1px solid var(--phoneai-outline-variant);border-radius:20px;box-sizing:border-box}
+    .phoneai-card .icon-title{display:flex;align-items:center;gap:8px}
+    .phoneai-card .icon-title .icon{font-size:24px}
+    .phoneai-card .title{font-size:18px;line-height:24px;font-weight:600}
+    .phoneai-card .deleted-time{font-size:16px;line-height:22px;margin-top:8px;text-decoration:line-through;color:var(--phoneai-on-surface-variant)}
+    .phoneai-card .label{font-size:14px;line-height:20px;margin-top:4px;color:var(--phoneai-on-surface)}
+    .phoneai-card .hint{font-size:13px;line-height:18px;color:var(--phoneai-on-error-container);margin-top:8px;padding:10px;background:var(--phoneai-error-container);border-radius:12px}
+    .phoneai-card .actions{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+    .phoneai-card .btn{display:inline-block;padding:8px 16px;border:1px solid var(--phoneai-outline);border-radius:999px;text-decoration:none;color:var(--phoneai-primary);font-size:14px;line-height:20px;font-weight:500}
+    .phoneai-card .primary{background:var(--phoneai-primary-container);border-color:var(--phoneai-primary);color:var(--phoneai-on-primary-container)}
+  </style>
+  <div class="icon-title">
+    <span class="icon">🗑️</span>
+    <span class="title">本地记录已删除</span>
+  </div>
+  <div class="deleted-time" data-phoneai-tone="secondary">{{time}}</div>
+  <div class="label">{{label}}</div>
+  <div class="hint" data-phoneai-tone="error">{{hint}}</div>
+  <div class="actions">
+    <a class="btn primary" data-phoneai-tone="primary" href="card-action://dismiss?ref=alarm_deleted_{{alarm_id}}">知道了</a>
+  </div>
+</div>

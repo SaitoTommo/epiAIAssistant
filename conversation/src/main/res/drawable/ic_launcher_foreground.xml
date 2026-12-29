@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Centered 60x60dp mark inside the 66x66dp adaptive icon safe zone -->
+    <group
+        android:translateX="24"
+        android:translateY="24"
+        android:scaleX="1.25"
+        android:scaleY="1.25">
+
+        <!-- Subtle translucent phone glass fill -->
+        <path
+            android:fillColor="#1AFFFFFF"
+            android:pathData="M16.5,6 L29.5,6 C33.09,6 36,8.91 36,12.5 L36,35.5 C36,39.09 33.09,42 29.5,42 L16.5,42 C12.91,42 10,39.09 10,35.5 L10,12.5 C10,8.91 12.91,6 16.5,6 Z" />
+
+        <!-- Open-corner smartphone contour -->
+        <path
+            android:pathData="M36,16.5 L36,35.5 C36,39.09 33.09,42 29.5,42 L16.5,42 C12.91,42 10,39.09 10,35.5 L10,12.5 C10,8.91 12.91,6 16.5,6 L27,6"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3.0"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <!-- Gesture indicator -->
+        <path
+            android:pathData="M19,37.2 L27,37.2"
+            android:strokeColor="#CCFFFFFF"
+            android:strokeWidth="2.3"
+            android:strokeLineCap="round" />
+
+        <!-- Central hollow circle AI core -->
+        <path
+            android:pathData="M23,16.3 A6.2,6.2 0 1,0 23,28.7 A6.2,6.2 0 1,0 23,16.3 Z"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3.0" />
+
+        <!-- Mint-teal MCP system-capability satellite node -->
+        <path
+            android:fillColor="#FF5EEAD4"
+            android:pathData="M36,6.5 A3,3 0 1,0 36,12.5 A3,3 0 1,0 36,6.5 Z" />
+    </group>
+</vector>
