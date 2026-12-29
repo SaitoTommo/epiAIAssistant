@@ -16,8 +16,8 @@ android {
         applicationId = "com.phoneai.convo"
         minSdk = 26
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.0.0"
+        versionCode = 4
+        versionName = "1.0.1"
 
         buildConfigField("long", "BUILD_TIME_MILLIS", "${System.currentTimeMillis()}L")
         buildConfigField("boolean", "EMBEDDING_LATENCY_TEST", "false")
