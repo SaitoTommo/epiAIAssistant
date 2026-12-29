@@ -145,8 +145,8 @@ fun ModelUsagePage() {
                 )
                 Text(
                     tr(
-                        "${period.start(end)} 至 $end · $zone" + if (period == UsagePeriod.WEEK) " · 本周从周一开始" else "",
-                        "${period.start(end)} to $end · $zone" + if (period == UsagePeriod.WEEK) " · Week starts Monday" else "",
+                        "${period.start(end)} 至 $end | $zone" + if (period == UsagePeriod.WEEK) " | 本周从周一开始" else "",
+                        "${period.start(end)} to $end | $zone" + if (period == UsagePeriod.WEEK) " | Week starts Monday" else "",
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

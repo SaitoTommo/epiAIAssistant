@@ -276,8 +276,8 @@ private fun ConversationHistoryRow(
             Spacer(Modifier.height(2.dp))
             Text(
                 tr(
-                    "${conv.messageCount} 条 · ${formatConvDate(conv.updatedAt)}",
-                    "${conv.messageCount} msgs · ${formatConvDate(conv.updatedAt)}",
+                    "${conv.messageCount} 条 | ${formatConvDate(conv.updatedAt)}",
+                    "${conv.messageCount} msgs | ${formatConvDate(conv.updatedAt)}",
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

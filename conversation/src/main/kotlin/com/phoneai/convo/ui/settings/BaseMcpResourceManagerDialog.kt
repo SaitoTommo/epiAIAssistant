@@ -277,8 +277,8 @@ fun BaseMcpResourceManagerDialog(onDismiss: () -> Unit) {
                         Text(resource.description, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
                     }
                     Text(
-                        if (BaseMcpResourceStore.isWritable(context, resource.uri)) tr("用户资源 · 可删除", "User resource · deletable")
-                        else tr("内置资源 · 只读", "Built-in resource · read-only"),
+                        if (BaseMcpResourceStore.isWritable(context, resource.uri)) tr("用户资源 | 可删除", "User resource | deletable")
+                        else tr("内置资源 | 只读", "Built-in resource | read-only"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 6.dp),

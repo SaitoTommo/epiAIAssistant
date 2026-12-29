@@ -128,8 +128,12 @@ import com.phoneai.convo.ui.MarkdownMessageText
 import com.phoneai.convo.ui.ExportManager
 import com.phoneai.convo.ui.ExportTrace
 import com.phoneai.convo.ui.exportApplicationLog
+import com.phoneai.convo.ui.DEFAULT_DARK_CARD_PALETTE
+import com.phoneai.convo.ui.DEFAULT_LIGHT_CARD_PALETTE
 import com.phoneai.convo.ui.buildCardDocument
 import com.phoneai.convo.ui.buildConversationShareDocument
+import com.phoneai.convo.ui.resolveAdaptiveCardPalettes
+import com.phoneai.convo.ui.toCardThemePalette
 import com.phoneai.convo.ui.saveCardBitmap
 import com.phoneai.convo.ui.saveCardHtml
 import com.phoneai.convo.ui.shareCardBitmap
@@ -348,6 +352,7 @@ private fun ChatScreen(
     fun l(zh: String, en: String): String = if (isChinese) zh else en
     val darkTheme = isSystemInDarkTheme()
     val conversationShareBackground = MaterialTheme.colorScheme.surface.toArgb()
+    val conversationSharePalette = MaterialTheme.colorScheme.toCardThemePalette()
     val scope = rememberCoroutineScope()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     var bridge by remember { mutableStateOf<McpBridge?>(SharedAgent.bridge) }
@@ -396,7 +401,7 @@ private fun ChatScreen(
             "selectedIndices=$selectedIndices chosen=${chosen.size} types=${chosen.groupingBy { it::class.java.simpleName }.eachCount()} darkTheme=$darkTheme",
         )
         ExportManager.launch(context, key, failurePrefix, traceId) { appContext ->
-            val document = buildConversationShareDocument(chosen, darkTheme)
+            val document = buildConversationShareDocument(chosen, darkTheme, palette = conversationSharePalette)
             ExportTrace.log(traceId, "CONVERSATION HTML READY", "chars=${document.length}")
             val bitmap = renderFullConversationBitmap(
                 context = appContext,
@@ -517,7 +522,7 @@ private fun ChatScreen(
                     onProgress = { status = it },
                 )
                 agent = a
-                status = l("就绪 · ${settings.model} | ${formatBuildTime()}", "Ready · ${settings.model} | ${formatBuildTime()}")
+                status = l("就绪 | ${settings.model} | ${formatBuildTime()}", "Ready | ${settings.model} | ${formatBuildTime()}")
                 Log.i(TAG, "ChatScreen.connect: ✓ READY — model=${settings.model}")
             } catch (e: Exception) {
                 Log.e(TAG, "ChatScreen.connect: FAILED — ${e.message}", e)
@@ -545,7 +550,7 @@ private fun ChatScreen(
                 agent = SharedAgent.ensureAgent(context, onProgress = { status = it })
                 bridge = SharedAgent.bridge
                 agent?.refreshTools { status = it }
-                status = l("就绪 · ${settings.model} | ${formatBuildTime()}", "Ready · ${settings.model} | ${formatBuildTime()}")
+                status = l("就绪 | ${settings.model} | ${formatBuildTime()}", "Ready | ${settings.model} | ${formatBuildTime()}")
             } catch (e: Exception) {
                 Log.e(TAG, "ChatScreen.ensureCurrentAgentReady: FAILED — ${e.message}", e)
                 status = BaseMcpSupport.explainError(e, "初始化当前对话")
@@ -865,7 +870,7 @@ private fun ChatScreen(
                 }
                 bridge = SharedAgent.bridge
                 status = if (agent != null) {
-                    l("就绪 · ${settings.model} | ${formatBuildTime()}", "Ready · ${settings.model} | ${formatBuildTime()}")
+                    l("就绪 | ${settings.model} | ${formatBuildTime()}", "Ready | ${settings.model} | ${formatBuildTime()}")
                 } else {
                     l("未连接基础服务", "Base service not connected")
                 }
@@ -1042,13 +1047,13 @@ private fun ChatScreen(
                 SharedAgent.updateRuntimeSettings(result.maxToolIterations)
                 if (result.requiresReconnect) {
                     status = l(
-                        "设置已保存，后续轮次使用新连接 · ${settings.model}",
-                        "Settings saved; new connection will be used for later turns · ${settings.model}",
+                        "设置已保存，后续轮次使用新连接 | ${settings.model}",
+                        "Settings saved; new connection will be used for later turns | ${settings.model}",
                     )
                 } else {
                     agent = SharedAgent.agent
                     bridge = SharedAgent.bridge
-                    status = l("设置已保存 · ${settings.model} | ${formatBuildTime()}", "Settings saved · ${settings.model} | ${formatBuildTime()}")
+                    status = l("设置已保存 | ${settings.model} | ${formatBuildTime()}", "Settings saved | ${settings.model} | ${formatBuildTime()}")
                 }
             },
         )
@@ -2033,6 +2038,7 @@ private fun CardFrame(
 ) {
     val context = LocalContext.current
     val darkTheme = isSystemInDarkTheme()
+    val activePalette = MaterialTheme.colorScheme.toCardThemePalette()
     val exportBackground = MaterialTheme.colorScheme.surface.toArgb()
     var webView by remember(cardId) { mutableStateOf<WebView?>(null) }
     var showSaveMenu by remember(cardId) { mutableStateOf(false) }
@@ -2056,7 +2062,13 @@ private fun CardFrame(
             "CARD WEBVIEW READY",
             "width=$widthPx height=${cardView.height} contentHeight=${cardView.contentHeight} scale=${cardView.scale}",
         )
-        val document = buildCardDocument(html, reserveToolbarSpace = false, darkTheme = darkTheme)
+        val document = buildCardDocument(
+            html,
+            reserveToolbarSpace = false,
+            darkTheme = darkTheme,
+            lightPalette = if (darkTheme) DEFAULT_LIGHT_CARD_PALETTE else activePalette,
+            darkPalette = if (darkTheme) activePalette else DEFAULT_DARK_CARD_PALETTE,
+        )
         ExportTrace.log(traceId, "CARD HTML READY", "chars=${document.length}")
         ExportManager.launch(context, exportKey, AppLocale.tr(context, "卡片导出失败", "Failed to export card"), traceId) { appContext ->
             val bitmap = renderFullCardBitmap(
@@ -2126,7 +2138,14 @@ private fun CardFrame(
                                         "UI CLICK",
                                         "cardId=$cardId htmlChars=${html.length} darkTheme=adaptive",
                                     )
-                                    val document = buildCardDocument(html, reserveToolbarSpace = false, darkTheme = null)
+                                    val (lightPalette, darkPalette) = resolveAdaptiveCardPalettes(context)
+                                    val document = buildCardDocument(
+                                        html,
+                                        reserveToolbarSpace = false,
+                                        darkTheme = null,
+                                        lightPalette = lightPalette,
+                                        darkPalette = darkPalette,
+                                    )
                                     ExportTrace.log(traceId, "CARD HTML READY", "chars=${document.length}")
                                     ExportManager.launch(context, exportKey, AppLocale.tr(context, "HTML 保存失败", "Failed to save HTML"), traceId) { appContext ->
                                         val message = withContext(Dispatchers.IO) {
@@ -2205,10 +2224,18 @@ private fun CardWebView(
     var consumed by remember(cardId) { mutableStateOf(false) }
     var contentHeightPx by remember(cardId) { mutableIntStateOf(80) }
     val darkTheme = isSystemInDarkTheme()
+    val colorScheme = MaterialTheme.colorScheme
+    val activePalette = remember(colorScheme) { colorScheme.toCardThemePalette() }
     val webViewBackground = android.graphics.Color.TRANSPARENT
     val density = LocalDensity.current
-    val wrapped = remember(html, darkTheme) {
-        buildCardDocument(html, reserveToolbarSpace = true, darkTheme = darkTheme)
+    val wrapped = remember(html, darkTheme, activePalette) {
+        buildCardDocument(
+            html,
+            reserveToolbarSpace = true,
+            darkTheme = darkTheme,
+            lightPalette = if (darkTheme) DEFAULT_LIGHT_CARD_PALETTE else activePalette,
+            darkPalette = if (darkTheme) activePalette else DEFAULT_DARK_CARD_PALETTE,
+        )
     }
     fun publishContentHeight(view: WebView) {
         val measured = ceil(view.contentHeight * view.scale).toInt()
@@ -3239,7 +3266,7 @@ private fun McpServerRow(
             Column(Modifier.weight(1f)) {
                 Text(server.alias, style = MaterialTheme.typography.titleMedium, maxLines = 1)
                 Text(
-                    "${if (server.enabled) tr("已启用", "Enabled") else tr("已关闭", "Disabled")} · ${mcpAuthLabel(server.authType, LocalContext.current)}",
+                    "${if (server.enabled) tr("已启用", "Enabled") else tr("已关闭", "Disabled")} | ${mcpAuthLabel(server.authType, LocalContext.current)}",
                     style = MaterialTheme.typography.labelSmall,
                     color = if (server.enabled) {
                         MaterialTheme.colorScheme.primary
@@ -3910,24 +3937,24 @@ private fun MemorySettingsPage(onCompressionStarted: () -> Unit) {
                 Text(
                     if (cloudEmbedding) {
                         tr(
-                            "模型：${settings.shortTermMemoryCloudEmbeddingModel} · 向量维度：${ragStats?.vectorDimension?.toString() ?: "等待首次返回"}（云端原始维度）",
-                            "Model: ${settings.shortTermMemoryCloudEmbeddingModel} · Vector dimension: ${ragStats?.vectorDimension?.toString() ?: "Waiting for first response"} (raw cloud dimension)",
+                            "模型：${settings.shortTermMemoryCloudEmbeddingModel} | 向量维度：${ragStats?.vectorDimension?.toString() ?: "等待首次返回"}（云端原始维度）",
+                            "Model: ${settings.shortTermMemoryCloudEmbeddingModel} | Vector dimension: ${ragStats?.vectorDimension?.toString() ?: "Waiting for first response"} (raw cloud dimension)",
                         )
                     } else {
                         tr(
-                            "模型：EmbeddingGemma 300M · 向量维度：768（使用模型完整输出并归一化）",
-                            "Model: EmbeddingGemma 300M · Vector dimension: 768 (full model output, normalized)",
+                            "模型：EmbeddingGemma 300M | 向量维度：768（使用模型完整输出并归一化）",
+                            "Model: EmbeddingGemma 300M | Vector dimension: 768 (full model output, normalized)",
                         )
                     },
                     style = MaterialTheme.typography.bodySmall,
                 )
-                Text(tr("存储：SQLite · 查询：余弦相似度 · 当前索引：${ragStats?.indexedRounds ?: 0} 轮", "Storage: SQLite · Search: cosine similarity · Current index: ${ragStats?.indexedRounds ?: 0} rounds"), style = MaterialTheme.typography.bodySmall)
+                Text(tr("存储：SQLite | 查询：余弦相似度 | 当前索引：${ragStats?.indexedRounds ?: 0} 轮", "Storage: SQLite | Search: cosine similarity | Current index: ${ragStats?.indexedRounds ?: 0} rounds"), style = MaterialTheme.typography.bodySmall)
                 Text(
                     if (ragStats?.modelAvailable == true) {
                         val sizeMiB = (ragStats?.modelBytes ?: 0L) / (1024.0 * 1024.0)
                         tr(
-                            "模型资源：${ragStats?.modelSource}${if (sizeMiB > 0) " · %.1f MiB".format(sizeMiB) else ""}",
-                            "Model resource: ${ragStats?.modelSource}${if (sizeMiB > 0) " · %.1f MiB".format(sizeMiB) else ""}",
+                            "模型资源：${ragStats?.modelSource}${if (sizeMiB > 0) " | %.1f MiB".format(sizeMiB) else ""}",
+                            "Model resource: ${ragStats?.modelSource}${if (sizeMiB > 0) " | %.1f MiB".format(sizeMiB) else ""}",
                         )
                     } else if (rebuildingRag && rebuildWorkInfo?.progress
                             ?.getString(ShortTermMemoryIndexWorker.PROGRESS_STAGE) in setOf(

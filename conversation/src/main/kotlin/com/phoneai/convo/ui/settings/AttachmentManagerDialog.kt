@@ -251,7 +251,7 @@ private fun AttachmentList(
                                 Text(attachment.fileName, style = MaterialTheme.typography.titleSmall, maxLines = 2)
                                 val createdLabel = if (attachment.createdAt.isBlank()) tr("未知日期", "Unknown date") else attachment.createdAt
                                 Text(
-                                    "$createdLabel · ${formatFileSize(attachment.sizeBytes)}",
+                                    "$createdLabel | ${formatFileSize(attachment.sizeBytes)}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -279,7 +279,7 @@ private fun AttachmentDetails(attachment: ConversationStore.AttachmentInfo, modi
         val type = if (attachment.mimeType.isBlank()) unknown else attachment.mimeType
         val source = if (attachment.source.isBlank()) unknown else attachment.source
         Text(tr("上传日期：$created", "Uploaded: $created"), style = MaterialTheme.typography.bodySmall)
-        Text(tr("类型：$type · ${formatFileSize(attachment.sizeBytes)}", "Type: $type · ${formatFileSize(attachment.sizeBytes)}"), style = MaterialTheme.typography.bodySmall)
+        Text(tr("类型：$type | ${formatFileSize(attachment.sizeBytes)}", "Type: $type | ${formatFileSize(attachment.sizeBytes)}"), style = MaterialTheme.typography.bodySmall)
         Text(tr("来源：$source", "Source: $source"), style = MaterialTheme.typography.bodySmall)
         Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
             SelectionContainer {

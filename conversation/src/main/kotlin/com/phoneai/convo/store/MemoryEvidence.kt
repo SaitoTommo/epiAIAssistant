@@ -22,5 +22,5 @@ data class MemoryMetadata(
         require(status in setOf("active", "historical", "superseded")) { "无效记忆状态" }
         require(claimKey.length <= 100 && reason.length <= 500 && evidence.size <= 30) { "记忆元数据超过限制" }
     }
-    fun label(): String = "${when (category) { "profile" -> "个人信息"; "preference" -> "兴趣偏好"; "workflow" -> "工作流"; else -> "长期事实" }} · ${if (certainty == "inferred") "推断，待核实" else "明确记录"} · $status"
+    fun label(): String = "${when (category) { "profile" -> "个人信息"; "preference" -> "兴趣偏好"; "workflow" -> "工作流"; else -> "长期事实" }} | ${if (certainty == "inferred") "推断，待核实" else "明确记录"} | $status"
 }

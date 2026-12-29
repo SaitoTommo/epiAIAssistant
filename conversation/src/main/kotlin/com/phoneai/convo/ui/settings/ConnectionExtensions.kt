@@ -131,8 +131,8 @@ fun ConnectionExtensions(
         selected?.let { plugin ->
             Text(
                 tr(
-                    "${plugin.id} · ${plugin.version}\n适用地址：${plugin.allowedOrigins.joinToString()}\n请求头：${plugin.headers.keys.joinToString()}",
-                    "${plugin.id} · ${plugin.version}\nAllowed origins: ${plugin.allowedOrigins.joinToString()}\nHeaders: ${plugin.headers.keys.joinToString()}",
+                    "${plugin.id} | ${plugin.version}\n适用地址：${plugin.allowedOrigins.joinToString()}\n请求头：${plugin.headers.keys.joinToString()}",
+                    "${plugin.id} | ${plugin.version}\nAllowed origins: ${plugin.allowedOrigins.joinToString()}\nHeaders: ${plugin.headers.keys.joinToString()}",
                 ),
                 style = MaterialTheme.typography.bodySmall,
             )

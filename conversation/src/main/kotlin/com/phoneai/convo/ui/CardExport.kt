@@ -15,9 +15,15 @@ import android.provider.MediaStore
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.FileProvider
 import java.io.File
 import java.io.FileOutputStream
+import java.util.Locale
 import kotlin.coroutines.resume
 import kotlin.math.ceil
 import kotlin.math.max
@@ -37,10 +43,114 @@ private class ExportWebView(context: Context) : WebView(context) {
     ).coerceAtLeast(1)
 }
 
+data class CardThemePalette(
+    val background: String,
+    val surface: String,
+    val surfaceContainer: String,
+    val onSurface: String,
+    val onSurfaceVariant: String,
+    val primary: String,
+    val onPrimary: String,
+    val primaryContainer: String,
+    val onPrimaryContainer: String,
+    val secondary: String,
+    val outline: String,
+    val outlineVariant: String,
+    val error: String,
+    val errorContainer: String,
+    val onErrorContainer: String,
+)
+
+val DEFAULT_LIGHT_CARD_PALETTE = CardThemePalette(
+    background = "#f6f8fc",
+    surface = "#fcfcff",
+    surfaceContainer = "#e9eef6",
+    onSurface = "#172033",
+    onSurfaceVariant = "#475569",
+    primary = "#4f46e5",
+    onPrimary = "#ffffff",
+    primaryContainer = "#e0e7ff",
+    onPrimaryContainer = "#28236d",
+    secondary = "#0f766e",
+    outline = "#8492a6",
+    outlineVariant = "#cbd5e1",
+    error = "#ba1a1a",
+    errorContainer = "#ffdad6",
+    onErrorContainer = "#93000a",
+)
+
+val DEFAULT_DARK_CARD_PALETTE = CardThemePalette(
+    background = "#0b1120",
+    surface = "#111827",
+    surfaceContainer = "#1e293b",
+    onSurface = "#e5eaf2",
+    onSurfaceVariant = "#cbd5e1",
+    primary = "#a5b4fc",
+    onPrimary = "#25205f",
+    primaryContainer = "#3730a3",
+    onPrimaryContainer = "#e0e7ff",
+    secondary = "#5eead4",
+    outline = "#94a3b8",
+    outlineVariant = "#334155",
+    error = "#ffb4ab",
+    errorContainer = "#93000a",
+    onErrorContainer = "#ffdad6",
+)
+
+fun ColorScheme.toCardThemePalette(): CardThemePalette {
+    fun Color.toCssHex(): String = String.format(Locale.US, "#%06x", toArgb() and 0xFFFFFF)
+    return CardThemePalette(
+        background = background.toCssHex(),
+        surface = surface.toCssHex(),
+        surfaceContainer = surfaceContainer.toCssHex(),
+        onSurface = onSurface.toCssHex(),
+        onSurfaceVariant = onSurfaceVariant.toCssHex(),
+        primary = primary.toCssHex(),
+        onPrimary = onPrimary.toCssHex(),
+        primaryContainer = primaryContainer.toCssHex(),
+        onPrimaryContainer = onPrimaryContainer.toCssHex(),
+        secondary = secondary.toCssHex(),
+        outline = outline.toCssHex(),
+        outlineVariant = outlineVariant.toCssHex(),
+        error = error.toCssHex(),
+        errorContainer = errorContainer.toCssHex(),
+        onErrorContainer = onErrorContainer.toCssHex(),
+    )
+}
+
+fun resolveAdaptiveCardPalettes(context: Context): Pair<CardThemePalette, CardThemePalette> {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        dynamicLightColorScheme(context).toCardThemePalette() to
+            dynamicDarkColorScheme(context).toCardThemePalette()
+    } else {
+        DEFAULT_LIGHT_CARD_PALETTE to DEFAULT_DARK_CARD_PALETTE
+    }
+}
+
+private fun CardThemePalette.toCssVariables(): String = buildString {
+    appendLine("--phoneai-background:$background;")
+    appendLine("--phoneai-surface:$surface;")
+    appendLine("--phoneai-surface-container:$surfaceContainer;")
+    appendLine("--phoneai-on-surface:$onSurface;")
+    appendLine("--phoneai-on-surface-variant:$onSurfaceVariant;")
+    appendLine("--phoneai-primary:$primary;")
+    appendLine("--phoneai-on-primary:$onPrimary;")
+    appendLine("--phoneai-primary-container:$primaryContainer;")
+    appendLine("--phoneai-on-primary-container:$onPrimaryContainer;")
+    appendLine("--phoneai-secondary:$secondary;")
+    appendLine("--phoneai-outline:$outline;")
+    appendLine("--phoneai-outline-variant:$outlineVariant;")
+    appendLine("--phoneai-error:$error;")
+    appendLine("--phoneai-error-container:$errorContainer;")
+    appendLine("--phoneai-on-error-container:$onErrorContainer;")
+}
+
 fun buildCardDocument(
     html: String,
     reserveToolbarSpace: Boolean,
     darkTheme: Boolean? = null,
+    lightPalette: CardThemePalette = DEFAULT_LIGHT_CARD_PALETTE,
+    darkPalette: CardThemePalette = DEFAULT_DARK_CARD_PALETTE,
 ): String = buildString {
     val themeAttribute = when (darkTheme) {
         true -> " data-phoneai-theme='dark'"
@@ -56,57 +166,15 @@ fun buildCardDocument(
         :root{
           color-scheme:light dark;
           --phoneai-font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans CJK SC","Noto Sans SC",Arial,sans-serif;
-          --phoneai-background:#f6f8fc;
-          --phoneai-surface:#fcfcff;
-          --phoneai-surface-container:#e9eef6;
-          --phoneai-on-surface:#172033;
-          --phoneai-on-surface-variant:#475569;
-          --phoneai-primary:#4f46e5;
-          --phoneai-on-primary:#ffffff;
-          --phoneai-primary-container:#e0e7ff;
-          --phoneai-on-primary-container:#28236d;
-          --phoneai-secondary:#0f766e;
-          --phoneai-outline:#8492a6;
-          --phoneai-outline-variant:#cbd5e1;
-          --phoneai-error:#ba1a1a;
-          --phoneai-error-container:#ffdad6;
-          --phoneai-on-error-container:#93000a;
+          ${lightPalette.toCssVariables()}
         }
         @media (prefers-color-scheme:dark){
           :root:not([data-phoneai-theme]){
-            --phoneai-background:#0b1120;
-            --phoneai-surface:#111827;
-            --phoneai-surface-container:#1e293b;
-            --phoneai-on-surface:#e5eaf2;
-            --phoneai-on-surface-variant:#cbd5e1;
-            --phoneai-primary:#a5b4fc;
-            --phoneai-on-primary:#25205f;
-            --phoneai-primary-container:#3730a3;
-            --phoneai-on-primary-container:#e0e7ff;
-            --phoneai-secondary:#5eead4;
-            --phoneai-outline:#94a3b8;
-            --phoneai-outline-variant:#334155;
-            --phoneai-error:#ffb4ab;
-            --phoneai-error-container:#93000a;
-            --phoneai-on-error-container:#ffdad6;
+            ${darkPalette.toCssVariables()}
           }
         }
         :root[data-phoneai-theme='dark']{
-          --phoneai-background:#0b1120;
-          --phoneai-surface:#111827;
-          --phoneai-surface-container:#1e293b;
-          --phoneai-on-surface:#e5eaf2;
-          --phoneai-on-surface-variant:#cbd5e1;
-          --phoneai-primary:#a5b4fc;
-          --phoneai-on-primary:#25205f;
-          --phoneai-primary-container:#3730a3;
-          --phoneai-on-primary-container:#e0e7ff;
-          --phoneai-secondary:#5eead4;
-          --phoneai-outline:#94a3b8;
-          --phoneai-outline-variant:#334155;
-          --phoneai-error:#ffb4ab;
-          --phoneai-error-container:#93000a;
-          --phoneai-on-error-container:#ffdad6;
+          ${darkPalette.toCssVariables()}
         }
         html,body{
           margin:0;

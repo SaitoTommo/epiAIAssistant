@@ -1093,10 +1093,10 @@ class McpHostService : Service() {
                 // Build items_html for template card (server-side, fast)
                 val itemsHtml = calendars.joinToString("") { c ->
                     "<a class=\"cal-row\" href=\"card-action://select_account?calendar_id=${c.id}\" " +
-                        "style=\"display:block;padding:10px 14px;border:1px solid #79747e;border-radius:12px;" +
-                        "text-decoration:none;color:#1d1b20;margin-bottom:8px\">" +
+                        "style=\"display:block;padding:10px 14px;border:1px solid var(--phoneai-outline-variant);border-radius:12px;" +
+                        "text-decoration:none;color:var(--phoneai-on-surface);margin-bottom:8px\">" +
                         "<span style=\"display:block;font-size:15px;font-weight:500\">${escapeHtml(c.displayName)}</span>" +
-                        "<span style=\"display:block;font-size:12px;color:#625b71;margin-top:2px\">${escapeHtml(c.accountName)}</span>" +
+                        "<span data-phoneai-tone=\"secondary\" style=\"display:block;font-size:12px;color:var(--phoneai-on-surface-variant);margin-top:2px\">${escapeHtml(c.accountName)}</span>" +
                         "</a>"
                 }
                 Log.i(TAG, "list_calendars: $count calendar(s)")
@@ -1184,12 +1184,12 @@ class McpHostService : Service() {
                 val itemsHtml = events.joinToString("") { e ->
                     val acctName = escapeHtml(calMap[e.calendarId] ?: "")
                     "<a class=\"evt\" href=\"card-action://select_event?event_id=${e.id}\" " +
-                        "style=\"display:block;padding:10px 14px;border:1px solid #79747e;border-radius:12px;" +
-                        "text-decoration:none;color:#1d1b20;margin-bottom:8px\">" +
+                        "style=\"display:block;padding:10px 14px;border:1px solid var(--phoneai-outline-variant);border-radius:12px;" +
+                        "text-decoration:none;color:var(--phoneai-on-surface);margin-bottom:8px\">" +
                         "<span style=\"display:block;font-size:15px;font-weight:500\">${escapeHtml(e.title)}</span>" +
-                        "<span style=\"display:block;font-size:12px;color:#625b71;margin-top:2px\">" +
+                        "<span data-phoneai-tone=\"secondary\" style=\"display:block;font-size:12px;color:var(--phoneai-on-surface-variant);margin-top:2px\">" +
                         "${epochMillisToLocalTime(e.startTime)} → ${epochMillisToLocalTime(e.endTime)}</span>" +
-                        "<span style=\"display:block;font-size:12px;color:#625b71\">${acctName}</span>" +
+                        "<span data-phoneai-tone=\"secondary\" style=\"display:block;font-size:12px;color:var(--phoneai-on-surface-variant)\">${acctName}</span>" +
                         "</a>"
                 }
                 Log.i(TAG, "list_events: ${events.size} event(s)")
@@ -1635,12 +1635,12 @@ class McpHostService : Service() {
                 }
                 val itemsHtml = alarms.joinToString("") { a ->
                     "<a class=\"alarm-row\" href=\"card-action://select_alarm?alarm_id=${a.id}\" " +
-                        "style=\"display:block;padding:10px 14px;border:1px solid #79747e;border-radius:12px;" +
-                        "text-decoration:none;color:#1d1b20;margin-bottom:8px\">" +
-                        "<span style=\"display:block;font-size:18px;font-weight:600;color:#6750a4\">" +
+                        "style=\"display:block;padding:10px 14px;border:1px solid var(--phoneai-outline-variant);border-radius:12px;" +
+                        "text-decoration:none;color:var(--phoneai-on-surface);margin-bottom:8px\">" +
+                        "<span data-phoneai-tone=\"primary\" style=\"display:block;font-size:18px;font-weight:600;color:var(--phoneai-primary)\">" +
                         "${String.format("%02d", a.hour)}:${String.format("%02d", a.minute)}</span>" +
                         (if (a.label != null) "<span style=\"display:block;font-size:14px;margin-top:2px\">${escapeHtml(a.label)}</span>" else "") +
-                        "<span style=\"display:block;font-size:12px;color:#625b71;margin-top:2px\">" +
+                        "<span data-phoneai-tone=\"secondary\" style=\"display:block;font-size:12px;color:var(--phoneai-on-surface-variant);margin-top:2px\">" +
                         alarmDaysText(a.daysOfWeek, a.workdayOnly) + "</span>" +
                         "</a>"
                 }
@@ -1699,12 +1699,12 @@ class McpHostService : Service() {
                 }
                 val itemsHtml = results.joinToString("") { a ->
                     "<a class=\"alarm-row\" href=\"card-action://select_alarm?alarm_id=${a.id}\" " +
-                        "style=\"display:block;padding:10px 14px;border:1px solid #79747e;border-radius:12px;" +
-                        "text-decoration:none;color:#1d1b20;margin-bottom:8px\">" +
-                        "<span style=\"display:block;font-size:18px;font-weight:600;color:#6750a4\">" +
+                        "style=\"display:block;padding:10px 14px;border:1px solid var(--phoneai-outline-variant);border-radius:12px;" +
+                        "text-decoration:none;color:var(--phoneai-on-surface);margin-bottom:8px\">" +
+                        "<span data-phoneai-tone=\"primary\" style=\"display:block;font-size:18px;font-weight:600;color:var(--phoneai-primary)\">" +
                         "${String.format("%02d", a.hour)}:${String.format("%02d", a.minute)}</span>" +
                         (if (a.label != null) "<span style=\"display:block;font-size:14px;margin-top:2px\">${escapeHtml(a.label)}</span>" else "") +
-                        "<span style=\"display:block;font-size:12px;color:#625b71;margin-top:2px\">" +
+                        "<span data-phoneai-tone=\"secondary\" style=\"display:block;font-size:12px;color:var(--phoneai-on-surface-variant);margin-top:2px\">" +
                         alarmDaysText(a.daysOfWeek, a.workdayOnly) + "</span>" +
                         "</a>"
                 }

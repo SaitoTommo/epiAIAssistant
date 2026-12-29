@@ -198,7 +198,7 @@ object ShortTermMemoryStore {
             modelAvailable = provider.cloud || localRuntime || packaged,
             databaseReady = true,
             modelSource = when {
-                provider.cloud -> "云端 · ${provider.modelName}"
+                provider.cloud -> "云端 | ${provider.modelName}"
                 manuallyDownloaded -> "手动下载"
                 packaged -> "APK 内置"
                 localRuntime -> "本地缓存"

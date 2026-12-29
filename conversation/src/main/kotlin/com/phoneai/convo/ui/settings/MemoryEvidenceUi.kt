@@ -36,21 +36,21 @@ private fun localizedMemoryLabel(metadata: MemoryMetadata): String {
         "superseded" -> tr("已替代", "Superseded")
         else -> metadata.status
     }
-    return "$category · $certainty · $status"
+    return "$category | $certainty | $status"
 }
 
 @Composable
 fun EvidenceLinks(evidence: List<MemoryEvidence>) {
     val context = LocalContext.current
     evidence.distinctBy { it.id }.forEach { ref ->
-        Text("${java.time.Instant.ofEpochMilli(ref.observedAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate()} · ${ref.quote}",
+        Text("${java.time.Instant.ofEpochMilli(ref.observedAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate()} | ${ref.quote}",
             style = MaterialTheme.typography.bodySmall)
         TextButton(onClick = {
             context.startActivity(Intent(context, MainActivity::class.java).apply {
                 putExtra(MainActivity.EXTRA_CONVERSATION_ID, ref.conversationId)
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             })
-        }) { Text(tr("打开来源会话 · ${ref.turnId.take(12)}", "Open source chat · ${ref.turnId.take(12)}")) }
+        }) { Text(tr("打开来源会话 | ${ref.turnId.take(12)}", "Open source chat | ${ref.turnId.take(12)}")) }
     }
 }
 

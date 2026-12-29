@@ -181,7 +181,7 @@ fun DailyAccumulationSection(settings: AppSettings) {
                         )
                         profiles.forEach { profile ->
                             DropdownMenuItem(
-                                text = { Text("${profile.name} · ${profile.model}") },
+                                text = { Text("${profile.name} | ${profile.model}") },
                                 onClick = {
                                     profileId = profile.id
                                     settings.accumulationProfileId = profile.id
@@ -220,11 +220,11 @@ fun DailyAccumulationSection(settings: AppSettings) {
                     val latest = runs.firstOrNull()
                     if (latest != null) {
                         val status = statusLabel(latest.status, isChinese)
-                        append(if (isChinese) " · 上次 ${latest.date} $status" else " · Last ${latest.date} $status")
+                        append(if (isChinese) " | 上次 ${latest.date} $status" else " | Last ${latest.date} $status")
                         if (latest.llmCalls > 0) {
                             append(
-                                if (isChinese) "（${latest.promptTokens}+${latest.completionTokens} tokens · ${latest.llmCalls} 次调用）"
-                                else " (${latest.promptTokens}+${latest.completionTokens} tokens · ${latest.llmCalls} calls)",
+                                if (isChinese) "（${latest.promptTokens}+${latest.completionTokens} tokens | ${latest.llmCalls} 次调用）"
+                                else " (${latest.promptTokens}+${latest.completionTokens} tokens | ${latest.llmCalls} calls)",
                             )
                         }
                     }
@@ -279,8 +279,8 @@ fun DailyAccumulationSection(settings: AppSettings) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 tr(
-                                    "${run.date} · ${statusLabel(run.status, isChinese)}${if (run.manual) " · 手动" else ""}",
-                                    "${run.date} · ${statusLabel(run.status, isChinese)}${if (run.manual) " · Manual" else ""}",
+                                    "${run.date} | ${statusLabel(run.status, isChinese)}${if (run.manual) " | 手动" else ""}",
+                                    "${run.date} | ${statusLabel(run.status, isChinese)}${if (run.manual) " | Manual" else ""}",
                                 ),
                                 style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier.weight(1f),
@@ -306,7 +306,7 @@ fun DailyAccumulationSection(settings: AppSettings) {
                                 )
                             }
                             run.actions.forEach { action ->
-                                Text(action.summary + (action.skillName?.let { " · $it" } ?: ""), style = MaterialTheme.typography.labelMedium)
+                                Text(action.summary + (action.skillName?.let { " | $it" } ?: ""), style = MaterialTheme.typography.labelMedium)
                                 if (action.reason.isNotBlank()) Text(action.reason, style = MaterialTheme.typography.bodySmall)
                                 var details by remember(action.id) { mutableStateOf(false) }
                                 TextButton(onClick = { details = !details }) {
@@ -409,8 +409,8 @@ private fun statusLabel(status: DistillRunStatus, isChinese: Boolean): String = 
 
 private fun actionLabel(type: DistillActionType, isChinese: Boolean): String = when (type) {
     DistillActionType.RECENT_UPDATE -> if (isChinese) "近期摘要" else "Recent Summary"
-    DistillActionType.MEMORY_ADD -> if (isChinese) "记忆·新增" else "Memory · Add"
-    DistillActionType.MEMORY_UPDATE -> if (isChinese) "记忆·更新" else "Memory · Update"
-    DistillActionType.MEMORY_DELETE -> if (isChinese) "记忆·删除" else "Memory · Delete"
-    DistillActionType.SKILL_CREATE -> if (isChinese) "技能·创建" else "Skill · Create"
+    DistillActionType.MEMORY_ADD -> if (isChinese) "记忆 | 新增" else "Memory | Add"
+    DistillActionType.MEMORY_UPDATE -> if (isChinese) "记忆 | 更新" else "Memory | Update"
+    DistillActionType.MEMORY_DELETE -> if (isChinese) "记忆 | 删除" else "Memory | Delete"
+    DistillActionType.SKILL_CREATE -> if (isChinese) "技能 | 创建" else "Skill | Create"
 }

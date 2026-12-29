@@ -36,7 +36,7 @@ fun ModelProfilesEditor(
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 profiles.forEach { profile ->
                     val versionLabel = if (profile.promptVersion == com.phoneai.convo.llm.AppSettings.PROMPT_VERSION_LEAN) {
-                        tr(" · 精简提示词", " · Lean prompt")
+                        tr(" | 精简提示词", " | Lean prompt")
                     } else ""
                     DropdownMenuItem(text = { Text(profile.name + versionLabel) }, onClick = {
                         selectedId = profile.id

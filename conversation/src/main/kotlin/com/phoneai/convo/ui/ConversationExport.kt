@@ -28,6 +28,7 @@ private val exportJson = Json { ignoreUnknownKeys = true }
 fun buildConversationShareDocument(
     items: List<ChatItem>,
     darkTheme: Boolean,
+    palette: CardThemePalette? = null,
 ): String {
     val isChinese = appIsChinese()
     val blocks = items.joinToString("\n") { item -> shareBlockHtml(item, isChinese) }
@@ -132,7 +133,13 @@ fun buildConversationShareDocument(
           $blocks
         </main>
     """.trimIndent()
-    return buildCardDocument(snippet, reserveToolbarSpace = false, darkTheme = darkTheme)
+    return buildCardDocument(
+        snippet,
+        reserveToolbarSpace = false,
+        darkTheme = darkTheme,
+        lightPalette = if (!darkTheme && palette != null) palette else DEFAULT_LIGHT_CARD_PALETTE,
+        darkPalette = if (darkTheme && palette != null) palette else DEFAULT_DARK_CARD_PALETTE,
+    )
 }
 
 fun shareConversationSnapshot(context: Context, bitmap: Bitmap, traceId: String) {
@@ -175,33 +182,33 @@ private fun appIsChinese(): Boolean = when (AppLocale.mode) {
 private fun shareBlockHtml(item: ChatItem, isChinese: Boolean): String = when (item) {
     is ChatItem.User -> messageBlock(
         "user",
-        if (isChinese) "你 · ${item.ts}" else "You · ${item.ts}",
+        if (isChinese) "你 | ${item.ts}" else "You | ${item.ts}",
         markdownToHtml(item.text),
         "on-primary-container",
     )
-    is ChatItem.Assistant -> messageBlock("assistant", "Epi AI · ${item.ts}", markdownToHtml(item.text))
+    is ChatItem.Assistant -> messageBlock("assistant", "Epi AI | ${item.ts}", markdownToHtml(item.text))
     is ChatItem.ShortTermMemory -> ""
     is ChatItem.Err -> messageBlock(
         "error",
-        if (isChinese) "错误 · ${item.ts}" else "Error · ${item.ts}",
+        if (isChinese) "错误 | ${item.ts}" else "Error | ${item.ts}",
         markdownToHtml(item.text),
         "on-error-container",
     )
     is ChatItem.Tool -> toolBlock(item, isChinese)
     is ChatItem.ScheduledCallback -> messageBlock(
         "scheduled-callback",
-        if (isChinese) "定时回调 · ${item.ts}" else "Scheduled callback · ${item.ts}",
+        if (isChinese) "定时回调 | ${item.ts}" else "Scheduled callback | ${item.ts}",
         markdownToHtml(item.text),
     )
     is ChatItem.CardAction -> messageBlock(
         "card-action",
-        if (isChinese) "卡片操作 · ${item.ts}" else "Card action · ${item.ts}",
+        if (isChinese) "卡片操作 | ${item.ts}" else "Card action | ${item.ts}",
         "<div class=\"markdown\"><p>${escapeHtml(item.action)}</p></div>",
     )
     is ChatItem.Attachment -> attachmentBlock(item, isChinese)
     is ChatItem.Card -> """
         <section class="embedded-card">
-          <div class="meta" data-phoneai-tone="secondary">${if (isChinese) "AI 卡片" else "AI Card"} · ${escapeHtml(item.ts)}</div>
+          <div class="meta" data-phoneai-tone="secondary">${if (isChinese) "AI 卡片" else "AI Card"} | ${escapeHtml(item.ts)}</div>
           ${item.html}
         </section>
     """.trimIndent()
@@ -229,7 +236,7 @@ private fun attachmentBlock(item: ChatItem.Attachment, isChinese: Boolean): Stri
     } else {
         "<div class=\"markdown\"><p>${escapeHtml(item.fileName)}<br>${escapeHtml(item.mimeType)}</p></div>"
     }
-    return messageBlock("attachment", if (isChinese) "附件 · ${item.ts}" else "Attachment · ${item.ts}", image)
+    return messageBlock("attachment", if (isChinese) "附件 | ${item.ts}" else "Attachment | ${item.ts}", image)
 }
 
 private fun toolBlock(item: ChatItem.Tool, isChinese: Boolean): String {
@@ -289,7 +296,7 @@ private fun toolBlock(item: ChatItem.Tool, isChinese: Boolean): String {
         <section class="message tool">
           <div class="meta" data-phoneai-tone="secondary">${
               if (isChinese) "工具调用" else "Tool call"
-          } · ${escapeHtml(item.ts)}</div>
+          } | ${escapeHtml(item.ts)}</div>
           <div class="tool-name">${escapeHtml(item.name)}</div>
           <div class="tool-section-label">${if (isChinese) "输入参数" else "Input Arguments"}</div>
           <dl class="tool-args">$rows</dl>

@@ -241,7 +241,7 @@ fun TaskSettingsPage() {
                     onClick = { page-- },
                     enabled = page > 0,
                 ) { Text(tr("上一页", "Prev")) }
-                Text(tr("${loaded.page + 1}/${loaded.pageCount} · 共 ${loaded.total} 条", "${loaded.page + 1}/${loaded.pageCount} · ${loaded.total} total"))
+                Text(tr("${loaded.page + 1}/${loaded.pageCount} | 共 ${loaded.total} 条", "${loaded.page + 1}/${loaded.pageCount} | ${loaded.total} total"))
                 TextButton(
                     onClick = { page++ },
                     enabled = page + 1 < loaded.pageCount,
@@ -325,7 +325,7 @@ private fun TaskRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                "${statusLabel(task.status)} · ${recurrenceLabel(task)}",
+                "${statusLabel(task.status)} | ${recurrenceLabel(task)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -336,8 +336,8 @@ private fun TaskRow(
             )
             Text(
                 tr(
-                    "来源：${if (task.creator == AgentTaskCreator.AGENT) "Agent" else "用户"} · 已执行 ${task.runCount} 次",
-                    "Source: ${if (task.creator == AgentTaskCreator.AGENT) "Agent" else "User"} · ${task.runCount} runs",
+                    "来源：${if (task.creator == AgentTaskCreator.AGENT) "Agent" else "用户"} | 已执行 ${task.runCount} 次",
+                    "Source: ${if (task.creator == AgentTaskCreator.AGENT) "Agent" else "User"} | ${task.runCount} runs",
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
