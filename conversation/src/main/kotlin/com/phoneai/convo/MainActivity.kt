@@ -9,7 +9,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.util.Base64
 import android.util.Log
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -77,6 +76,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import com.phoneai.convo.ui.decodeBitmapRespectingExif
+import com.phoneai.convo.ui.rememberAttachmentBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.text.font.FontFamily
@@ -1626,8 +1626,8 @@ private fun AttachmentBubble(
     val context = LocalContext.current
     val isImage = item.mimeType.startsWith("image/")
     var showFullscreen by remember { mutableStateOf(false) }
-    val bytes = remember(item.content) { if (isImage) try { Base64.decode(item.content, Base64.DEFAULT) } catch (_: Exception) { null } else null }
-    val bitmap = remember(bytes) { bytes?.let(::decodeBitmapRespectingExif) }
+    val imageState = rememberAttachmentBitmap(item, maxDimension = 1024)
+    val bitmap = imageState.bitmap
     val metaColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.65f)
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.End) {
         Surface(
@@ -1645,6 +1645,18 @@ private fun AttachmentBubble(
                     Image(bitmap = bitmap.asImageBitmap(), contentDescription = item.fileName,
                         modifier = Modifier.fillMaxWidth().heightIn(max = 200.dp).clip(RoundedCornerShape(12.dp)),
                         contentScale = ContentScale.Fit)
+                } else if (isImage && imageState.isLoading) {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(160.dp).clip(RoundedCornerShape(12.dp))
+                            .background(MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.08f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp,
+                            color = metaColor,
+                        )
+                    }
                 } else {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -1684,10 +1696,11 @@ private fun AttachmentBubble(
         }
     }
     if (showFullscreen && bitmap != null) {
+        val fullscreenState = rememberAttachmentBitmap(item, maxDimension = 2048)
         Dialog(onDismissRequest = { showFullscreen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.92f)).clickable { showFullscreen = false },
                 contentAlignment = Alignment.Center) {
-                Image(bitmap = bitmap.asImageBitmap(), contentDescription = item.fileName,
+                Image(bitmap = (fullscreenState.bitmap ?: bitmap).asImageBitmap(), contentDescription = item.fileName,
                     modifier = Modifier.fillMaxWidth().padding(16.dp), contentScale = ContentScale.Fit)
             }
         }

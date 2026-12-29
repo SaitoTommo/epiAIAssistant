@@ -2,7 +2,6 @@ package com.phoneai.convo.assist
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.util.Base64
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -74,7 +73,7 @@ import com.phoneai.convo.ui.GenerationLoadingCard
 import com.phoneai.convo.ui.LocalIsChinese
 import com.phoneai.convo.ui.MarkdownMessageText
 import com.phoneai.convo.ui.ShortTermMemoryToolCard
-import com.phoneai.convo.ui.decodeBitmapRespectingExif
+import com.phoneai.convo.ui.rememberAttachmentBitmap
 import com.phoneai.convo.ui.tr
 import com.phoneai.convo.voice.TtsPlaybackController
 import kotlinx.serialization.json.Json
@@ -1279,8 +1278,8 @@ private fun AttachmentBubble(item: ChatItem.Attachment,
     onFullscreen: ((Bitmap) -> Unit)? = null,
 ) {
     val isImage = item.mimeType.startsWith("image/")
-    val bytes = remember(item.content) { if (isImage) try { Base64.decode(item.content, Base64.DEFAULT) } catch (_: Exception) { null } else null }
-    val bitmap = remember(bytes) { bytes?.let(::decodeBitmapRespectingExif) }
+    val imageState = rememberAttachmentBitmap(item, maxDimension = 768)
+    val bitmap = imageState.bitmap
 
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.End) {
         Surface(
@@ -1295,6 +1294,18 @@ private fun AttachmentBubble(item: ChatItem.Attachment,
                     Image(bitmap = bitmap.asImageBitmap(), contentDescription = item.fileName,
                         modifier = Modifier.fillMaxWidth().heightIn(max = 150.dp).clip(RoundedCornerShape(8.dp)),
                         contentScale = ContentScale.Fit)
+                } else if (isImage && imageState.isLoading) {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(120.dp).clip(RoundedCornerShape(8.dp))
+                            .background(MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.08f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(18.dp),
+                            strokeWidth = 2.dp,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.6f),
+                        )
+                    }
                 } else {
                     // Non-image: show file icon + name
                     Row(

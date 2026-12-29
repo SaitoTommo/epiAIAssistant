@@ -1,8 +1,8 @@
 ﻿package com.phoneai.convo.ui
 
-import android.util.Base64
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
@@ -270,15 +271,8 @@ private fun PendingAttachmentChip(
     attachment: ChatItem.Attachment,
     onRemove: () -> Unit,
 ) {
-    val thumbnail = remember(attachment.globalId, attachment.content) {
-        if (attachment.content.isBlank()) {
-            null
-        } else {
-            runCatching {
-                decodeBitmapRespectingExif(Base64.decode(attachment.content, Base64.DEFAULT))
-            }.getOrNull()
-        }
-    }
+    val thumbnailState = rememberAttachmentBitmap(attachment, maxDimension = 256)
+    val thumbnail = thumbnailState.bitmap
 
     Surface(
         shape = RoundedCornerShape(16.dp),
@@ -302,6 +296,20 @@ private fun PendingAttachmentChip(
                         .clip(RoundedCornerShape(10.dp)),
                     contentScale = ContentScale.Crop,
                 )
+            } else if (attachment.mimeType.startsWith("image/") && thumbnailState.isLoading) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(16.dp),
+                        strokeWidth = 2.dp,
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+                    )
+                }
             } else {
                 Icon(
                     Icons.Filled.AttachFile,
